@@ -1,26 +1,10 @@
 
 # JSON Format
-The `generate` command creates two .json files. One file contains the reference metadata, and the other contains the configuration for the aligner.
-
-
-## Reference Metadata
-The reference metadata file follows this format:
-```
-{
-  "headers": ["reference_genome", "nt_sequence", "nt_length", ...]
-  "columns": [[...], [...], [...]]
-}
-```
-
-This file contains a `headers` field and a `columns` field. `headers` is an array of strings that corrospond to the matching column in the `columns` field. The aligner must have at least a `reference_genome` header, an `nt_sequence` header, and an `nt_length` header.
-
-The `columns` field is a multidimentional array of strings. Each sub-array corrosponds to a header in the `headers` field.
-
-To add another header/column pair (e.g. to add per-allele lineage or locus information), add a string to the `headers` array and add a column to the corrosponding index in the `columns` field.
+A nimble library is a valid JSON file. The top-level of the file is an array containing two JSON objects.
 
 
 ## Aligner Configuration
-The aligner configuration file follows this format:
+The first object contains the aligner configuration:
 
 ```
 {
@@ -29,7 +13,11 @@ The aligner configuration file follows this format:
   "num_mismatches": number,
   "discard_multiple_matches": boolean,
   "intersect_level: number",
-  "group_on": string
+  "group_on": string,
+  "discard_multi_hits": number,
+  "require_valid_pair": boolean,
+  "data_type": string,
+  "filters": array<string>
 }
 ```
 
@@ -43,4 +31,27 @@ The aligner configuration file follows this format:
 
 * `intersect_level`: controls logic behind how to count matches during alignment. There are three intersect levels. `intersect_level: 0` takes the best matches from either the read or reverse read, determined by alignment score. `intersect_level: 1` takes the intersection between the read and reverse read -- if there is no intersection, it defaults to the best match. `intersect_level: 2` takes the intersection and reports no match if there is no intersection.
 
-* `group_on`: if this is set to the name of a header in the reference metadata file, the output `results.tsv` will be filtered to that level of specificity. For instance, if you've added a column with lineage information under a header called "lineage", sestting `"group_on": "lineage"` will report lineage-level information, rather than the default case of allele-level information. If a single read matches onto the `group_on` category more than once during alignment (for instance, if a read matches multiple alleles in the same lineage and you're grouping on lineage), it will only count as one match. If `group_on` is unset, allele-level information is returned.
+* `group_on`: if this is set to the name of a header in the reference metadata file, the output `results.tsv` will be filtered to that level of specificity. For instance, if you've added a column with lineage information under a header called "lineage", setting `"group_on": "lineage"` will report lineage-level information, rather than the default case of allele-level information. If a single read matches onto the `group_on` category more than once during alignment (for instance, if a read matches multiple alleles in the same lineage and you're grouping on lineage), it will only count as one match. If `group_on` is unset, allele-level information is returned.
+
+
+## Reference Metadata
+The second object is the reference metadata:
+```
+{
+  "headers": ["reference_genome", "sequence_name", "nt_length", "sequence", ...]
+  "columns": [[...], [...], [...], [...], ...]
+}
+```
+
+This object contains a `headers` field and a `columns` field. `headers` is an array of strings that label the corresponding column in the `columns` field. The aligner must have at least `reference_genome`, `sequence_name` `nt_length`, and `sequence` headers, along with their corresponding columns.
+
+* `reference_genome`: string data about which genome the read is from
+* `sequence_name`: name of the read
+* `nt_length`: length of the sequence data
+* `sequence`: RNA string
+
+The `columns` field is a multidimensional array of strings. Each sub-array corresponds to a header in the `headers` field.
+
+To add another header/column pair (e.g. to add per-allele lineage or locus information), add a string to the `headers` array and add a column to the corresponding index in the `columns` field. However, you shouldn't need to directly edit this object -- [nimble generate](https://github.com/BimberLab/nimble/wiki/Quickstart) has several convenient options for adding additional metadata to libraries.
+
+
