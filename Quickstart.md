@@ -1,7 +1,7 @@
 # Installation
 nimble only requires Python3 and [samtools](http://www.htslib.org/).
 
-Simply run `pip install git+https://github.com/BimberLab/nimble`.
+To install from source, run `pip install git+https://github.com/BimberLab/nimble`.
 
 Alternatively, you can use the docker package via `docker pull ghcr.io/bimberlab/nimble:latest`.
 
