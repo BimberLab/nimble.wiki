@@ -1,3 +1,11 @@
+# Installation
+nimble only requires Python3 and [samtools](http://www.htslib.org/).
+
+Simply run `pip install git+https://github.com/BimberLab/nimble`.
+
+Alternatively, you can use the docker package via `docker pull ghcr.io/bimberlab/nimble:latest`.
+
+
 # Usage
 
 To perform an alignment of RNA data against your reference library, do the following:
@@ -9,6 +17,6 @@ To perform an alignment of RNA data against your reference library, do the follo
 3. Run `python -m nimble filter <method> <method parameters> <input.tsv> <output.tsv>` to further process the results with one of the [reporting methods](https://github.com/BimberLab/nimble/wiki/Reporting-Methods).
 
 The `download` command downloads the most recent aligner [release](https://github.com/devsebb/ImmunoGenotyper/releases). You can optionally specify a release version like so:
-`python -m immunogenotyper download <version>` where `<version>` is a release tag like "v0.0.1" or "v0.0.1-beta.1". The aligner is stored in the nimble python package directory. You shouldn't need to do this, unless you're trying to get a specific version of the aligner -- `align` automatically downloads the latest version, which is usually what you want.
+`python -m nimble download <version>` where `<version>` is a release tag like "v0.0.1" or "v0.0.1-beta.1". The aligner is stored in the nimble python package directory. You shouldn't need to do this, unless you're trying to get a specific version of the aligner -- `align` automatically downloads the latest version, which is usually what you want.
 
 To get help information, run `python -m nimble` or `python -m nimble help`.
