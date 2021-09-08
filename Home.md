@@ -21,6 +21,7 @@ The nimble workflow involves three steps:
 * [Reporting Methods](https://github.com/BimberLab/nimble/wiki/Reporting-Methods)
 
 ## Specifications
+* [Input Formats](https://github.com/BimberLab/nimble/wiki/Input-Formats)
 * [Library File Format](https://github.com/BimberLab/nimble/wiki/Library-Format-Specification)
 
 ## Other Links
