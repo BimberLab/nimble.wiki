@@ -12,7 +12,7 @@ To perform an alignment of RNA data against your reference library, do the follo
 
 1. Run `python -m nimble generate [<reference-library.fasta> | <reference-library.csv> | <reference-library.fasta> <reference-library.csv>] <output.json>`. This command takes either a .fasta file, a .csv file with "name" and "sequence" columns, or a .fasta and a .csv without the "sequence" column. Any additional fields in the .csv will be maintained in the library as metadata. The resulting library will be stored in `output.json`.
 
-2. Run `python -m nimble align <output.json> <results.tsv> [<input-r1.fastq> | <input.bam> | <input-r1.fastq> <input-r2.fastq>]`. `<output.json>` is the file created by the `generate` command in the previous step.`<input-r1.fastq>` and `<input-r2.fastq>` are paths to your input bulk-seq data (`<input-r2.fastq>` is optional). Alternatively, you can provide a single .bam file This command will produce a file, `results.tsv`, with the results of the alignment.
+2. Run `python -m nimble align <output.json> <results.tsv> [<input-r1.fastq> | <input.bam> | <input-r1.fastq> <input-r2.fastq>]`. `<output.json>` is the file created by the `generate` command in the previous step.`<input-r1.fastq>` and `<input-r2.fastq>` are paths to your input bulk-seq data (`<input-r2.fastq>` is optional). Alternatively, you can provide a single .bam file.
 
 3. Run `python -m nimble filter <method> <method parameters> <input.tsv> <output.tsv>` to further process the results with one of the [reporting methods](https://github.com/BimberLab/nimble/wiki/Reporting-Methods).
 
