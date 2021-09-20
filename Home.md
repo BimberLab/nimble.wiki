@@ -23,6 +23,7 @@ The nimble workflow involves three steps:
 ## Specifications
 * [Input Formats](https://github.com/BimberLab/nimble/wiki/Input-Formats)
 * [Library File Format](https://github.com/BimberLab/nimble/wiki/Library-Format-Specification)
+* [Debug Output Format](https://github.com/BimberLab/nimble/wiki/Debug-Output-Format)
 
 ## Other Links
 * [Docker Container](https://github.com/BimberLab/nimble/pkgs/container/nimble)
