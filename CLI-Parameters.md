@@ -34,6 +34,7 @@ Aligns input RNA-seq or scRNA-seq data to the reference library.
 ```sh
 python -m nimble align -r library.json -i input.fastq.gz -o results.tsv
 ```
+**Note: you can align more than one library at a time -- each `-r` should correspond to each `-o`.**
 
 ---
 
