@@ -1,22 +1,57 @@
-# Installation
-nimble only requires Python3 and [samtools](http://www.htslib.org/).
+# Overview
+The nimble workflow consists of three main steps:
 
-To install from source, run `pip install git+https://github.com/BimberLab/nimble`.
+1. Generate a reference library from .fasta or .csv reference sequence data.
+2. Align reads to the reference library using .fastq.gz or .bam input files.
+3. Generate a summarized output suitable for downstream analysis, such as integration with Seurat.
 
-Alternatively, you can use the docker package via `docker pull ghcr.io/bimberlab/nimble:latest`.
-
+This guide will walk through a basic example using default settings. The syntax assumes that you've installed using Python and pip. If you're using docker, replace the `python -m nimble` at the beginning of each line with `docker run ghcr.io/bimberlab/nimble:latest`.
 
 # Usage
+## 1. Generate a Reference Library
+Before aligning reads, you must first generate a nimble library. This library serves as the reference against which sequencing reads will be aligned.
 
-To perform an alignment of RNA data against your reference library, do the following:
+To create a library, use the following command:
 
-1. Run `python -m nimble generate [<reference-library.fasta> | <reference-library.csv> | <reference-library.fasta> <reference-library.csv>] <output.json>`. This command takes either a .fasta file, a .csv file with "name" and "sequence" columns, or a .fasta and a .csv without the "sequence" column. Any additional fields in the .csv will be maintained in the library as metadata. The resulting library will be stored in `output.json`.
+`python -m nimble generate --file reference.fasta --output_path library.json`
 
-2. Run `python -m nimble align <output.json> <results.tsv> [<input-r1.fastq> | <input.bam> | <input-r1.fastq> <input-r2.fastq>]`. `<output.json>` is the file created by the `generate` command in the previous step.`<input-r1.fastq>` and `<input-r2.fastq>` are paths to your input bulk-seq data (`<input-r2.fastq>` is optional). Alternatively, you can provide a single .bam file. `<results.tsv>` is the path to your output results.
+- `--file`: Input reference sequences in FASTA format.
+- `--output_path`: Output file storing the reference library in nimble's format.
 
-3. Run `python -m nimble filter <method> <method parameters> <input.tsv> <output.tsv>` to further process the results with one of the [reporting methods](https://github.com/BimberLab/nimble/wiki/Reporting-Methods).
+Alternatively, if you have a CSV file with "name" and "sequence" columns, use:
 
-The `download` command downloads the most recent aligner [release](https://github.com/devsebb/ImmunoGenotyper/releases). You can optionally specify a release version like so:
-`python -m nimble download <version>` where `<version>` is a release tag like "v0.0.1" or "v0.0.1-beta.1". The aligner is stored in the nimble python package directory. You shouldn't need to do this, unless you're trying to get a specific version of the aligner -- `align` automatically downloads the latest version, which is usually what you want.
+`python -m nimble generate --file reference.csv --output_path library.json`
 
-To get help information, run `python -m nimble` or `python -m nimble help`.
+Or, if your CSV file lacks the "sequence" column but contains metadata for the FASTA file, corresponding row-by-row, you can provide both:
+
+`python -m nimble generate --file reference.fasta --opt-file reference.csv --output_path library.json`
+
+The output file format is a .json file containing your sequence data, any additional metadata provided via the optional .csv file, and a set of configuration parameters dictating how nimble should go about aligning the file. These parameters have defaults set for a fairly lenient alignment. For more information about the configuration options, see the [library file format](https://github.com/BimberLab/nimble/wiki/Library-Format-Specification) documentation.
+
+## 2. Align Reads to the Reference Library
+Once you have a nimble library, you can align your sequencing data.
+
+`python -m nimble align -r library.json -i input.fastq.gz -o results.tsv`
+
+For paired-end data:
+
+`python -m nimble align -r library.json -i input_R1.fastq.gz input_R2.fastq.gz -o results.tsv`
+
+For 10x BAM files (either R1-only or R1 and R2):
+
+`python -m nimble align -r library.json -i input.bam -o results.tsv`
+
+* `-r`: The reference library file generated in the previous step.
+* `-i`: The input sequencing reads (can be single or paired FASTQ, or a BAM file).
+* `-o`: The output alignment results.
+
+The output file format contains the name of each read/read-pair that passed alignment. If the input was a 10x .bam file, it also contains every other read in the UMI, regardless of whether they passed alignment or not. In the case of a .bam file, a large collection of BAM flags also get written. Visit the [output file format](https://github.com/BimberLab/nimble/wiki/Output-File-Format) documentation for more information.
+
+## 3. Generate a Summary Report
+Many scRNA-seq packages like Seurat expect count quantifications to be in a feature-by-cell matrix, which can be generated with the report command:
+
+`python -m nimble report -i results.tsv -o summary.tsv`
+* `-i`: The output from the alignment step.
+* `-o`: The processed output, formatted as a feature-by-cell matrix.
+
+Visit the [CLI parameters documentation](https://github.com/BimberLab/nimble/wiki/CLI-Parameters) for more detail about each command, and the [output file format](https://github.com/BimberLab/nimble/wiki/Output-File-Format) documentation for information about how to configure alignment behavior.
