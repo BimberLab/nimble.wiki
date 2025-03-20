@@ -45,7 +45,7 @@ For 10x BAM files (either R1-only or R1 and R2):
 * `-i`: The input sequencing reads (can be single or paired FASTQ, or a BAM file).
 * `-o`: The output alignment results.
 
-The output file format contains the name of each read/read-pair that passed alignment. If the input was a 10x .bam file, it also contains every other read in the UMI, regardless of whether they passed alignment or not. In the case of a .bam file, a large collection of BAM flags also get written. Visit the [output file format](https://github.com/BimberLab/nimble/wiki/Output-File-Format) documentation for more information.
+Visit the [output file format](https://github.com/BimberLab/nimble/wiki/Output-File-Format) documentation for more information.
 
 ## 3. Generate a feature-by-cell matrix
 Many scRNA-seq packages like Seurat expect count quantifications to be in a feature-by-cell matrix, which can be generated with the report command:
