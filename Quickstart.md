@@ -54,4 +54,4 @@ Many scRNA-seq packages like Seurat expect count quantifications to be in a feat
 * `-i`: The output from the alignment step.
 * `-o`: The processed output, formatted as a feature-by-cell matrix.
 
-Visit the [CLI parameters documentation](https://github.com/BimberLab/nimble/wiki/CLI-Parameters) for more detail about each command, and the [output file format](https://github.com/BimberLab/nimble/wiki/Output-File-Format) documentation for information about how to configure alignment behavior. See the separate package [nimbler](https://github.com/BimberLab/nimbleR) for integrating nimble data into Seurat objects.
+Visit the [CLI parameters documentation](https://github.com/BimberLab/nimble/wiki/CLI-Parameters) for more detail about each command, and the [output file format](https://github.com/BimberLab/nimble/wiki/Output-File-Format) documentation for information about how to configure alignment behavior. See the separate R package [nimbler](https://github.com/BimberLab/nimbleR) for integrating nimble data into Seurat objects.
