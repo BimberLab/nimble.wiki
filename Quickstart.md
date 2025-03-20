@@ -45,7 +45,7 @@ For 10x BAM files (either R1-only or R1 and R2):
 * `-i`: The input sequencing reads (can be single or paired FASTQ, or a BAM file).
 * `-o`: The output alignment results.
 
-Visit the [output file format](https://github.com/BimberLab/nimble/wiki/Output-File-Format) documentation for more information.
+Visit the [output file format](https://github.com/BimberLab/nimble/wiki/Output-File-Format) documentation for more information about the files produced by `nimble align`.
 
 ## 3. Generate a Feature-by-Cell Matrix
 Many scRNA-seq packages like Seurat expect count quantifications to be in a feature-by-cell matrix, which can be generated with the report command:
@@ -54,4 +54,4 @@ Many scRNA-seq packages like Seurat expect count quantifications to be in a feat
 * `-i`: The output from the alignment step.
 * `-o`: The processed output, formatted as a feature-by-cell matrix.
 
-Visit the [CLI parameters documentation](https://github.com/BimberLab/nimble/wiki/CLI-Parameters) for more detail about each command, and the [output file format](https://github.com/BimberLab/nimble/wiki/Output-File-Format) documentation for information about how to configure alignment behavior. See the separate R package [nimbler](https://github.com/BimberLab/nimbleR) for integrating nimble data into Seurat objects.
+Visit the [CLI parameters documentation](https://github.com/BimberLab/nimble/wiki/CLI-Parameters) for more detail about each command, and the [library file format](https://github.com/BimberLab/nimble/wiki/Library-Format-Specification) documentation for information about how to configure alignment behavior. See the separate R package [nimbler](https://github.com/BimberLab/nimbleR) for integrating nimble data into Seurat objects.
