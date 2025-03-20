@@ -1,7 +1,7 @@
 Nimble produces different output formats depending on the type of input data when running `nimble align`. If the input consists of single-read or paired-end FASTQ files, the results are written as a TSV file, with one row per feature in the reference library that generated at least one count. If the input is a BAM file, the results are also stored in TSV format but include additional metadata.
 
 ## FASTQ-Based Output
-For each reference sequence, nimble processes one or both FASTQ files through the scoring pipeline and generates a corresponding TSV file. The output format includes:
+For each reference library, nimble processes one or both FASTQ files through the scoring pipeline and generates a corresponding TSV file. The output format includes:
 
 - Feature calls: A list of features mapped by the read data, which may include ambiguous alignments to multiple features.
 - nimble score: The count of the reads or read-pairs that aligned to that feature.
