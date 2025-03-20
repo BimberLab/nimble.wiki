@@ -23,6 +23,6 @@ This documentation provides a comprehensive guide to using nimble, including ins
 * [Issues](https://github.com/BimberLab/nimble/issues)
 
 ## Other Resources
-* [nimble-Seurat adapter](https://github.com/bimberlabinternal/Rdiscvr/blob/master/R/NimbleAppend.R) - This RDiscvr package contains routines for appending nimble output from `nimble report` to a Seurat object, likely to be a separate package in the future.
+* [nimbler](https://github.com/BimberLab/nimbleR) - This package contains routines for appending nimble output from `nimble report` to a Seurat object.
 * [Docker Container](https://github.com/BimberLab/nimble/pkgs/container/nimble)
 * [Backend Aligner](https://github.com/BimberLab/nimble)
