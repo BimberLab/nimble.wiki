@@ -26,7 +26,7 @@ Or, if your CSV file lacks the "sequence" column but contains metadata for the F
 
 `python -m nimble generate --file reference.fasta --opt-file reference.csv --output_path library.json`
 
-The output file format is a .json file containing your sequence data, any additional metadata provided via the optional .csv file, and a set of configuration parameters dictating how nimble should go about aligning the file. These parameters have defaults set for a fairly lenient alignment. For more information about the configuration options, see the [library file format](https://github.com/BimberLab/nimble/wiki/Library-Format-Specification) documentation.
+The produced output is a .json file containing your sequence data, any additional metadata provided via the optional .csv file, and a set of configuration parameters dictating how nimble should go about aligning the file. These parameters have defaults set for a fairly lenient alignment. For more information about the configuration options, see the [library file format](https://github.com/BimberLab/nimble/wiki/Library-Format-Specification) documentation.
 
 ## 2. Align Reads to the Reference Library
 Once you have a nimble library, you can align your sequencing data.
