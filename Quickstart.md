@@ -47,7 +47,7 @@ For 10x BAM files (either R1-only or R1 and R2):
 
 Visit the [output file format](https://github.com/BimberLab/nimble/wiki/Output-File-Format) documentation for more information.
 
-## 3. Generate a feature-by-cell matrix
+## 3. Generate a Feature-by-Cell Matrix
 Many scRNA-seq packages like Seurat expect count quantifications to be in a feature-by-cell matrix, which can be generated with the report command:
 
 `python -m nimble report -i results.tsv -o summary.tsv`
