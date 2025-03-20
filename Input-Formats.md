@@ -11,4 +11,4 @@ nimble supports multiple input formats for sequencing data, allowing flexibility
 * BAM Files:
   * 10x Genomics BAM files, either paired-end or single-read.
 
-By default, nimble will automatically detect whether the input is single or paired-end based on the provided files. When using BAM input, paired-end reads can be enforced with the --force_bam_paired flag, with all unpaired reads skipped.
+By default, nimble will automatically detect whether the input is single or paired-end based on the provided files. When using BAM input, paired-end reads can be enforced with the `--force_bam_paired` flag, with all unpaired reads skipped.
