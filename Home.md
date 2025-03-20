@@ -23,6 +23,6 @@ This documentation provides a comprehensive guide to using nimble, including ins
 * [Issues](https://github.com/BimberLab/nimble/issues)
 
 ## Other Resources
-* [nimbler](https://github.com/BimberLab/nimbleR) - This package contains routines for appending nimble output from `nimble report` to a Seurat object.
+* [nimbler](https://github.com/BimberLab/nimbleR) - This package contains R routines for integrating nimble output from `nimble report` into a Seurat object.
 * [Docker Container](https://github.com/BimberLab/nimble/pkgs/container/nimble)
 * [Backend Aligner](https://github.com/BimberLab/nimble)
